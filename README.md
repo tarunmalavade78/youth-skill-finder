@@ -43,10 +43,10 @@ These credentials are for local testing only. Production startup refuses default
 1. Push this project to a GitHub repository. The local `.env` and `data/db.json` are excluded by `.gitignore`; do not force-add either file.
 2. In Render, choose **New → Blueprint**, connect the repository, and let Render read `render.yaml`.
 3. During setup, enter the admin email and a unique password of at least 16 characters when prompted. Render generates the session secret and provisions the PostgreSQL database.
-4. Confirm the paid web-service and PostgreSQL plans shown by Render, then deploy. The blueprint uses Singapore for the app and database and configures a health check at `/healthz`.
+4. The blueprint uses Render's free web-service and PostgreSQL plans in Singapore and configures a health check at `/healthz`. Free services can sleep when idle, and free PostgreSQL expires 30 days after creation; upgrade to paid plans if you need continuous availability and longer-term data storage.
 5. After the deploy is healthy, open the public `onrender.com` URL Render provides. The student portal is at `/`; the admin portal is at `/admin`.
 
-The database persists registered accounts, profiles, support requests, and opportunity changes across deploys. The app starts with sample opportunities; local accounts and profiles are not migrated or uploaded. Render plan availability and charges are determined by your Render account.
+The database stores registered accounts, profiles, support requests, and opportunity changes, but free PostgreSQL expires after 30 days and has no backups. The app starts with sample opportunities; local accounts and profiles are not migrated or uploaded. Render plan availability and charges are determined by your Render account.
 
 ## Features and behavior
 
