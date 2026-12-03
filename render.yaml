@@ -3,7 +3,7 @@ services:
     name: youth-skill-finder
     runtime: node
     region: singapore
-    plan: 0.5c-512mb
+    plan: free
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /healthz
@@ -26,5 +26,4 @@ databases:
     databaseName: youth_skill_finder
     user: youth_skill_finder
     region: singapore
-    plan: 0.1c-256mb
-    diskSizeGB: 1
+    plan: free
